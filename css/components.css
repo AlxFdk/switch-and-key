@@ -1,0 +1,468 @@
+/* ==========================================================
+   components.css — кнопки, навігація (бургер), картки, теги,
+   форми, повідомлення про помилки, таблиці кошика
+   ========================================================== */
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .75rem 1.4rem;
+  font-family: var(--font-heading);
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.btn:hover {
+  color: #fff;
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--color-border);
+}
+.btn--outline:hover {
+  background: var(--color-surface);
+  border-color: var(--color-link-hover);
+}
+.btn--small { min-height: 40px; padding: .55rem 1rem; font-size: .74rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 2rem; }
+
+.link-arrow { font-weight: 600; text-decoration: none; }
+.link-arrow::after { content: " \2192"; }
+
+/* ---------- Підзаголовок-«eyebrow» ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--color-link);
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- Навігація ---------- */
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  margin: 0;
+}
+.site-nav li { margin: 0; }
+.site-nav a {
+  display: block;
+  padding: .5rem 0;
+  font-family: var(--font-heading);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: #fff; border-bottom-color: var(--color-accent-hover); }
+.site-nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--color-accent); }
+
+/* Бургер-меню без JavaScript: прихований чекбокс + label у ролі кнопки.
+   Стан «відкрито» задає псевдоклас :checked, меню показується сусіднім селектором ~ */
+.nav-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.nav-toggle:hover { border-color: var(--color-link-hover); }
+.nav-toggle-input:focus-visible + .nav-toggle {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+.nav-toggle__bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  border-radius: 1px;
+  transition: transform .2s ease, opacity .2s ease;
+}
+/* перший дочірній елемент label — прихований підпис «Меню», тому смужки починаються з 2-го */
+.nav-toggle-input:checked + .nav-toggle .nav-toggle__bar:nth-child(2) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle-input:checked + .nav-toggle .nav-toggle__bar:nth-child(3) { opacity: 0; }
+.nav-toggle-input:checked + .nav-toggle .nav-toggle__bar:nth-child(4) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-flex; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: .25rem 1rem 1rem;
+    background: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, .45);
+  }
+  .nav-toggle-input:checked ~ .site-nav { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; }
+  .site-nav a {
+    padding: .95rem .25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .site-nav li:last-child a { border-bottom: 0; }
+  .site-nav a[aria-current="page"] { color: var(--color-link); }
+}
+
+/* Хлібні крихти */
+.breadcrumbs { margin-bottom: 1.25rem; font-size: .85rem; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: 0; }
+.breadcrumbs li { margin: 0; }
+.breadcrumbs li + li::before { content: "/"; margin-right: .5rem; color: var(--color-text-dim); }
+.breadcrumbs [aria-current="page"] { color: var(--color-text); }
+
+/* ---------- Картки ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: border-color .2s ease;
+}
+.card:hover { border-color: var(--color-accent); }
+.card > :last-child { margin-bottom: 0; }
+.card h3 a { color: var(--color-text); text-decoration: none; }
+.card h3 a:hover { color: var(--color-link-hover); }
+.card__meta { font-family: var(--font-mono); font-size: .8rem; color: var(--color-text-dim); }
+
+.card--product { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.card__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card__body { display: flex; flex-direction: column; gap: .6rem; flex: 1; padding: 1.25rem; }
+.card__body > * { margin: 0; }
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+.price {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.price--large { margin: 1rem 0; font-size: 1.9rem; }
+
+/* Теги */
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tag {
+  padding: .15rem .65rem;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+/* Статистика на головній */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats > div { display: flex; flex-direction: column-reverse; }
+.stats dt { font-family: var(--font-mono); font-size: 1.6rem; color: var(--color-text); }
+.stats dd { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--color-text-dim); }
+
+/* Кроки замовлення */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  counter-reset: step;
+  margin: 0;
+}
+.steps li {
+  counter-increment: step;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: .4rem;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  color: var(--color-link);
+}
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Нотатка */
+.note {
+  max-width: 70ch;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  color: var(--color-text-dim);
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+/* Аудіо-семпл */
+.sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2rem;
+  align-items: center;
+}
+.sample__info > :last-child { margin-bottom: 0; }
+.sample__audio { width: 320px; max-width: 100%; height: 44px; }
+
+/* ---------- Таблиці ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.specs th { width: 40%; }
+.specs td { font-family: var(--font-mono); font-size: .9rem; color: var(--color-text); }
+.cart-table td input[type="number"] { width: 5rem; }
+.total { margin: 1.25rem 0 0; text-align: right; font-size: 1.25rem; }
+.total strong { font-family: var(--font-mono); }
+
+/* Кошик на мобільних: рядки перетворюються на картки */
+@media (max-width: 640px) {
+  .cart-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .cart-table,
+  .cart-table tbody,
+  .cart-table tr,
+  .cart-table td { display: block; }
+  .cart-table tr {
+    margin: 0 0 1rem;
+    padding: .5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .cart-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .5rem .6rem;
+    border: 0;
+    background: none !important;
+  }
+  .cart-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+  }
+  .table-wrap--cart { background: none; border: 0; overflow: visible; }
+  .total { text-align: left; }
+}
+
+/* ==========================================================
+   Форми
+   ========================================================== */
+label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .9rem;
+  color: var(--color-text-muted);
+}
+
+/* :where() обнуляє специфічність, щоб стани валідації легко перебивали стиль */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]), select, textarea) {
+  display: block;
+  width: 100%;
+  padding: .75rem .9rem;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color .15s ease, box-shadow .15s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+textarea { min-height: 7rem; resize: vertical; }
+select {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E0E0E0' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+}
+::placeholder { color: var(--color-text-dim); opacity: 1; }
+
+:where(input, select, textarea):hover { border-color: #5a5f64; }
+:where(input, select, textarea):focus {
+  outline: 2px solid transparent; /* лишається видимим у режимі високого контрасту */
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(0, 92, 255, .4);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: .2rem 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  margin: 0 0 .55rem;
+  cursor: pointer;
+}
+
+/* Форми замовлення та зворотного зв'язку */
+.form { display: grid; gap: 1.25rem; max-width: 720px; }
+.form fieldset {
+  margin: 0;
+  padding: 1.25rem 1.25rem .5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.form legend {
+  padding: 0 .5rem;
+  font-family: var(--font-heading);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.form p { margin: 0 0 1rem; }
+.form br { display: none; }
+.form > label { margin: 0; }
+.form > label :where(input, select, textarea) { margin-top: .35rem; }
+.form-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+
+/* Фільтри каталогу */
+.filters { padding: 1.25rem; }
+.filters h2 { font-size: 1.1rem; }
+.filters fieldset { margin: 0; padding: 1rem 0 .5rem; border: 0; border-top: 1px solid var(--color-border); }
+.filters legend { padding: 0; font-family: var(--font-heading); font-weight: 600; color: var(--color-text); }
+.filters .form-actions { margin-top: 1rem; }
+@media (max-width: 900px) and (min-width: 561px) {
+  .filters form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .filters .form-actions { grid-column: 1 / -1; }
+}
+
+/* ---------- Валідація: атрибути HTML5 + CSS (без JavaScript) ----------
+   :user-invalid спрацьовує після взаємодії користувача з полем або спроби відправки форми. */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(255, 138, 138, .2);
+}
+
+/* Повідомлення про помилку: є в розмітці, але приховане, доки поле коректне */
+.field-error {
+  display: none;
+  align-items: flex-start;
+  gap: .4rem;
+  margin: .4rem 0 0;
+  font-size: .85rem;
+  line-height: 1.4;
+  color: var(--color-error);
+}
+.field-error::before { content: "\26A0"; flex: none; }
+input:user-invalid ~ .field-error,
+select:user-invalid ~ .field-error,
+textarea:user-invalid ~ .field-error {
+  display: flex;
+}
+
+/* Чекбокс згоди: поле, підпис і повідомлення в одному блоці */
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 .6rem;
+}
+.choice-row label { flex: 1 1 0; min-width: 0; margin: 0; cursor: pointer; }
+.choice-row .field-error { flex-basis: 100%; }

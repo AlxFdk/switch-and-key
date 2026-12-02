@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Про Switch&Key: експертна допомога у виборі, сервіс змащення та модифікації, доставка і гарантія.">
   <title>Про нас — Switch&Key</title>
+  <meta name="theme-color" content="#181A1B">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main">Перейти до основного вмісту</a>
-  <header>
-    <div>
-      <a href="index.html"><img src="images/logo.svg" alt="Switch&amp;Key — на головну" width="190" height="36"></a>
-      <nav aria-label="Основна навігація">
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo-light.svg" alt="Switch&amp;Key — на головну" width="190" height="36"></a>
+      <input class="nav-toggle-input" type="checkbox" id="nav-toggle" aria-label="Меню навігації">
+      <label class="nav-toggle" for="nav-toggle"><span class="visually-hidden">Меню</span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></label>
+      <nav class="site-nav" aria-label="Основна навігація">
         <ul>
           <li><a href="index.html">Головна</a></li>
           <li><a href="catalog.html">Каталог</a></li>
@@ -26,55 +29,55 @@
   </header>
 
   <main id="main">
-    <div>
+    <div class="container page">
       <p>Про нас</p>
       <h1>Магазин навколо вибору, а не навколо кошика</h1>
-      <p>Switch&amp;Key — спеціалізований магазин механічних клавіатур, комплектуючих та аксесуарів. Ми допомагаємо і новачкам, які шукають першу якісну клавіатуру, і ентузіастам, що збирають кастом із нуля.</p>
+      <p class="lead">Switch&amp;Key — спеціалізований магазин механічних клавіатур, комплектуючих та аксесуарів. Ми допомагаємо і новачкам, які шукають першу якісну клавіатуру, і ентузіастам, що збирають кастом із нуля.</p>
 
-      <section aria-labelledby="help-title">
+      <section class="section" aria-labelledby="help-title">
         <h2 id="help-title">Експертна допомога та сервіс</h2>
-        <div>
-          <article>
+        <div class="grid grid--3">
+          <article class="card">
             <h3>Підбір за 4 питання</h3>
             <p>Розкажіть, як ви друкуєте, граєте й працюєте — і ми звузимо 148 моделей до трьох, які вам підійдуть.</p>
-            <a href="contacts.html">Пройти підбір</a>
+            <a class="link-arrow" href="contacts.html">Пройти підбір</a>
           </article>
-          <article>
+          <article class="card">
             <h3>Тест-драйв у шоурумі</h3>
             <p>Київ, вул. Кирилівська 41. Понад 40 перемикачів на стенді, шість готових клавіатур для друку.</p>
-            <a href="contacts.html#visit">Записатись на візит</a>
+            <a class="link-arrow" href="contacts.html#visit">Записатись на візит</a>
           </article>
-          <article>
+          <article class="card">
             <h3>Змащення та модифікація</h3>
             <p>Розберемо, змастимо, додамо піну, стрічки й плівку. Від 450 ₴, 2 дні на роботу.</p>
-            <a href="contacts.html">Замовити сервіс</a>
+            <a class="link-arrow" href="contacts.html">Замовити сервіс</a>
           </article>
         </div>
       </section>
 
-      <section id="delivery" aria-labelledby="delivery-title">
+      <section class="section" id="delivery" aria-labelledby="delivery-title">
         <h2 id="delivery-title">Доставка й оплата</h2>
-        <ul>
-          <li><h3>Нова пошта</h3><p>Доставка по всій Україні за 1–2 дні. Безкоштовно від 3 000 ₴.</p></li>
-          <li><h3>Самовивіз</h3><p>З шоуруму в Києві за адресою вул. Кирилівська 41.</p></li>
+        <ul class="grid grid--2">
+          <li class="card"><h3>Нова пошта</h3><p>Доставка по всій Україні за 1–2 дні. Безкоштовно від 3 000 ₴.</p></li>
+          <li class="card"><h3>Самовивіз</h3><p>З шоуруму в Києві за адресою вул. Кирилівська 41.</p></li>
         </ul>
       </section>
 
-      <section id="warranty" aria-labelledby="warranty-title">
+      <section class="section" id="warranty" aria-labelledby="warranty-title">
         <h2 id="warranty-title">Гарантія та повернення</h2>
-        <ul>
-          <li><h3>Гарантія 24 місяці</h3><p>Плюс сервісне обслуговування.</p></li>
-          <li><h3>Повернення 14 днів</h3><p>Без пояснення причини, якщо товар не був у використанні.</p></li>
+        <ul class="grid grid--2">
+          <li class="card"><h3>Гарантія 24 місяці</h3><p>Плюс сервісне обслуговування.</p></li>
+          <li class="card"><h3>Повернення 14 днів</h3><p>Без пояснення причини, якщо товар не був у використанні.</p></li>
         </ul>
       </section>
     </div>
   </main>
 
-  <footer>
-    <div>
-      <div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
         <section aria-labelledby="f-about">
-          <h2 id="f-about">SWITCH<span>&amp;</span>KEY</h2>
+          <h2 id="f-about" class="footer-title">SWITCH<span>&amp;</span>KEY</h2>
           <p>Спеціалізований магазин механічних клавіатур, перемикачів та комплектуючих.</p>
           <address>
             Київ, вул. Кирилівська 41, шоурум<br>
@@ -83,8 +86,8 @@
           </address>
         </section>
         <nav aria-labelledby="f-catalog">
-          <h2 id="f-catalog">Магазин</h2>
-          <ul>
+          <h2 id="f-catalog" class="footer-title">Магазин</h2>
+          <ul class="footer-list">
             <li><a href="catalog.html">Каталог</a></li>
             <li><a href="product.html">Картка товару</a></li>
             <li><a href="samples.html">Стенд семплів</a></li>
@@ -92,25 +95,23 @@
           </ul>
         </nav>
         <nav aria-labelledby="f-support">
-          <h2 id="f-support">Підтримка</h2>
-          <ul>
+          <h2 id="f-support" class="footer-title">Підтримка</h2>
+          <ul class="footer-list">
             <li><a href="about.html#delivery">Доставка й оплата</a></li>
             <li><a href="about.html#warranty">Гарантія та повернення</a></li>
             <li><a href="contacts.html">Контакти</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-company">
-          <h2 id="f-company">Компанія</h2>
-          <ul>
+          <h2 id="f-company" class="footer-title">Компанія</h2>
+          <ul class="footer-list">
             <li><a href="index.html">Головна</a></li>
             <li><a href="about.html">Про нас</a></li>
           </ul>
         </nav>
       </div>
-      <p>&copy; 2026 Switch&amp;Key. Усі права захищені.</p>
+      <p class="copyright">&copy; 2026 Switch&amp;Key. Усі права захищені.</p>
     </div>
   </footer>
-
-  <script src="js/main.js"></script>
 </body>
 </html>

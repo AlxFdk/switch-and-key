@@ -1,0 +1,151 @@
+/* ==========================================================
+   layout.css — макети сторінок: контейнер, шапка, підвал,
+   Grid / Flexbox-сітки та медіазапити (mobile / tablet / desktop)
+   ========================================================== */
+
+/* ---------- Контейнер і ритм сторінки ---------- */
+.container {
+  width: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+.page { padding-block: 2.5rem 1rem; }
+.section { margin-top: 3.5rem; }
+
+/* ---------- Шапка (Flexbox) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(24, 26, 27, .94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--header-h);
+}
+.logo { display: inline-flex; flex: none; }
+.logo img { width: 170px; height: auto; }
+
+/* ---------- Універсальні сітки (CSS Grid) ---------- */
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ---------- Головний екран ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+.hero__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* ---------- Каталог: бічна панель + товари ---------- */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+.filters {
+  position: sticky;
+  top: calc(var(--header-h) + 1rem);
+}
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.catalog-toolbar > * { flex: 1 1 220px; }
+
+/* ---------- Картка товару ---------- */
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.product__image {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* ---------- Підвал ---------- */
+.site-footer {
+  margin-top: 4rem;
+  padding: 3rem 0 1.5rem;
+  background: var(--color-surface-2);
+  border-top: 1px solid var(--color-border);
+  font-size: .92rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.footer-title {
+  margin-bottom: .8rem;
+  font-size: .8rem;
+  letter-spacing: .08em;
+}
+.footer-list { margin: 0; }
+.copyright {
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: .8rem;
+  color: var(--color-text-dim);
+}
+
+/* ==========================================================
+   Адаптивність
+   Desktop > 1024px | Tablet ≤ 1024px | Mobile ≤ 900px / 560px
+   ========================================================== */
+
+/* Планшет, ландшафт */
+@media (max-width: 1024px) {
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero, .product { gap: 2rem; }
+}
+
+/* Планшет, портрет */
+@media (max-width: 900px) {
+  .hero,
+  .product,
+  .catalog-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 0; }
+  .filters { position: static; }
+  .page { padding-block-start: 1.5rem; }
+}
+
+/* Мобільні телефони */
+@media (max-width: 560px) {
+  .grid--2,
+  .grid--3,
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .section { margin-top: 2.5rem; }
+  .logo img { width: 145px; }
+}
